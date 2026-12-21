@@ -690,6 +690,16 @@ mid-ladder probe — each naming the two expressions that make the claim
 checkable, so a quarantine can never hide a harness limitation the way
 melcloud's first cut did.
 
+Since melcloud-api 62.4.1 the twin tables also pin what the boot-time
+probe JUDGES: a persisted session the server accepted is reused without
+a sign-in when its registry cannot be read, and no loss is announced
+over it when no credentials are stored. melcloud's Home dialect judged
+on the registry as well and signed in again there, at every start (at
+every request for a host whose client lives one request).
+`reuseSucceeded()` here has always answered on the token, so the two
+clauses crossed green; they were seen red against a `reuseSucceeded()`
+that answers `false`.
+
 The README states the pipeline to a consumer as BEHAVIOUR, and the
 figures behind it are the core's, not this repo's: re-read them against
 the pinned core on every api-core bump, never from memory. `HeatzyAPI`
