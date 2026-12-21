@@ -991,10 +991,11 @@ const describeSessionLifecycleContract = (
     // The probe asks whether the SESSION stands, and the server answers
     // that before the registry is read: a 200 the session survives and
     // the registry does not is a reuse all the same. A sign-in spent
-    // there is answered the same registry, and a host whose client
-    // lives one call spends one at every call. melcloud-api's Home
-    // dialect did exactly that until its 62.4.1; this one has always
-    // judged on the credential, and these two clauses hold it there.
+    // there buys a second read of that registry and no more, and a host
+    // whose client lives one call spends one at every call.
+    // melcloud-api's Home dialect did exactly that until its 62.4.1;
+    // this one has always judged on the credential, and these two
+    // clauses hold it there.
     it('reuses a persisted session the server accepted, without a sign-in, when its registry cannot be read', async () => {
       const { settingManager } = createSettingStore({
         ...CREDENTIALS,
