@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [21.4.0] - 2026-12-22
+
+### Added
+
+- **An `authenticate()` that fails logs why.** It threw and left one line, `Automatic sign-ins paused for 15 minutes after a rejected login`, which reads the same whatever Heatzy answered, and none at all for a network failure. It now writes `Sign-in did not complete:` followed by the cause, before it throws as it did (`@olivierzal/api-core` 2.6.0). A sign-in from the stored credentials keeps its own line.
+
+### Changed
+
+- **The exact `@olivierzal/api-core` pin advances from 2.4.3 to 2.6.0**, which brings the line above and the two fixes below.
+
+### Fixed
+
+- With no credentials stored, a client that starts during a sign-in pause no longer logs that it will restore the session later.
+- A `null` under a redacted key is logged as `null`. The mask over it told a reader of a value where there is none.
+
 ## [21.3.3] - 2026-11-23
 
 ### Changed
@@ -419,7 +434,8 @@ Full rewrite aligning the library on the `melcloud-api` architecture, toolchain 
 - Auto-retry of transient 502/503/504 on GET with exponential backoff, observable via `onRequestRetry`.
 - 100% test coverage (branches, functions, lines, statements), enforced in CI.
 
-[Unreleased]: https://github.com/OlivierZal/heatzy-api/compare/v21.3.3...HEAD
+[Unreleased]: https://github.com/OlivierZal/heatzy-api/compare/v21.4.0...HEAD
+[21.4.0]: https://github.com/OlivierZal/heatzy-api/compare/v21.3.3...v21.4.0
 [21.3.3]: https://github.com/OlivierZal/heatzy-api/compare/v21.3.2...v21.3.3
 [21.3.2]: https://github.com/OlivierZal/heatzy-api/compare/v21.3.1...v21.3.2
 [21.3.1]: https://github.com/OlivierZal/heatzy-api/compare/v21.3.0...v21.3.1
