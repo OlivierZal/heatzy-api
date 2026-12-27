@@ -15,5 +15,8 @@ The record is `.claude/decisions/code-style.md`.
   and keep it inline in a mixed export. No rule holds this.
 - A boolean reads as a question (`is`, `has`, `should`). `device` is the
   one exception, its `false` being a sentinel.
-- A suite that moves the clock stubs `Temporal.Now`, never `Date`, through
-  the spies of `@olivierzal/api-core/testing`.
+- Under fake timers, route `Temporal.Now` as well, through
+  `mockTemporalNowInstant` or `mockTemporalNowZoned` of
+  `@olivierzal/api-core/testing`. A runtime that ships `Temporal` keeps
+  reading the real clock otherwise: such a suite passes on Node 22 and
+  fails on the latest one.
