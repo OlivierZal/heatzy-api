@@ -1686,7 +1686,7 @@ describeSessionLifecycleContract('HeatzyAPI', heatzyDriver)
 //        `#authRetryPolicy.run(() => transientPolicy.run(attempt))` on a
 //        GET. Two rungs, both accounted for by clauses above; a 429
 //        reaches neither and propagates as a plain `HttpError`.
-//    The verdict is in CLAUDE.md's ledger: the Gizwits wire has never
+//    The verdict is in `.claude/decisions/twin.md`: the wire has never
 //    surfaced a 429, and a gate without wire evidence is machinery no
 //    test can honestly exercise.
 //
