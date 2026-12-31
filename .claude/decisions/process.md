@@ -16,6 +16,11 @@ no runtime enums, no parameter properties, no runtime namespaces.
 Architecture, toolchain and process are aligned on the sibling
 `melcloud-api` repo — when in doubt, mirror it.
 
+`.nvmrc` stopped naming a floor on 2026-12-31: it is the Node to develop
+on, 26, decided in configs, whose record on dependencies has the reasons
+and the measures. `engines` did not move, and `dist` comes out the same to
+the byte on 22.24.0 and on 26.15.1.
+
 ## Repo process
 
 - Companion docs are part of a change's definition of done: whenever a
