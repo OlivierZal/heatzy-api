@@ -4,6 +4,13 @@ The dated record behind `.claude/rules/tooling.md`. A rule says what holds
 now; an entry here says what was measured, and what was refused, on its
 day. When the two disagree, the rule is right and this file is history.
 
+## The Node to develop on
+
+`.nvmrc` holds `26` since 2026-12-31, by a decision made in configs, whose
+record on dependencies has the reasons and the measures. Until then it
+named the install floor, 22.23.0. `engines` did not move, and `dist` comes out
+the same to the byte on 22.24.0 and on 26.15.1.
+
 ## Commands
 
 - `npm run lint` / `npm run lint:fix` — ESLint (runs with an 8 GB heap).

@@ -5,7 +5,7 @@ GitHub Packages as `@olivierzal/heatzy-api`. Its host is the Homey app
 `com.heatzy`, which pins it exactly.
 
 ESM only. The code runs on the Homey, Node 22.20 or later (`engines`).
-`.nvmrc` names a newer Node, the one the tooling needs.
+`.nvmrc` names a newer Node, the one to develop on.
 `erasableSyntaxOnly` is on: no enum, no parameter property, no namespace
 that exists at run time.
 
